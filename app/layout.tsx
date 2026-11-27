@@ -20,7 +20,8 @@ const interTight = localFont({
 export const metadata: Metadata = {
   title: site.title,
   description: site.description,
-  icons: { icon: "/img/logo-dark.png" },
+  // El icono de metadata no recibe el basePath automáticamente (sitio bajo https://usuario.github.io/mi-repo)
+  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/img/logo-dark.png` },
 };
 
 export const viewport: Viewport = { themeColor: "#fff7ed" };
